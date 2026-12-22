@@ -1,60 +1,102 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0812">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <title>Violet — Vídeos</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b0812;--panel:#151020;--panel2:#1d162a;--stroke:#332641;--purple:#bb91ff;--purple2:#8854e8;--text:#faf7ff;--muted:#a99db8;--mint:#a4f0cf}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 42% at 50% -12%,#392054 0,transparent 78%),radial-gradient(ellipse 40% 35% at 100% 48%,#211337 0,transparent 75%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{height:82px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(20px,6vw,88px);border-bottom:1px solid #ffffff0c;background:#0b08128c;backdrop-filter:blur(18px)}
-    .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:23px;letter-spacing:-.8px}.brand-icon{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#e0caff,#9560ee);display:grid;place-items:center;box-shadow:0 7px 24px #9b68ea35}.brand-icon svg{width:19px;height:19px}.brand .dot{color:var(--purple)}.brand .section{color:#d8cde8;font-weight:600}
-    button{border:1px solid #c19aff44;border-radius:13px;background:linear-gradient(135deg,#a872f6,#7646d1);color:white;padding:12px 18px;font-weight:750;font-size:14px;cursor:pointer;box-shadow:0 8px 22px #8254d729;transition:transform .18s,filter .18s}button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}
-    main{max-width:1160px;margin:0 auto;padding:clamp(38px,6vw,76px) 24px 72px}.intro{position:relative;padding:clamp(27px,5vw,54px);margin-bottom:34px;border:1px solid #af82e52b;border-radius:27px;overflow:hidden;background:linear-gradient(120deg,#201532eF,#171020e8 68%,#24143a)}.intro:after{content:"";position:absolute;right:-55px;top:-135px;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,#a96dff32,transparent 68%);pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d8c2ff;background:#a577ed17;border:1px solid #b88ef32b;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #9be9c8}.intro h2{position:relative;z-index:1;font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-2.4px;margin:17px 0 12px;max-width:680px}.intro h2 span{background:linear-gradient(90deg,#e2ceff,#a978f5);background-clip:text;color:transparent}.intro p,.muted{color:var(--muted)}.intro p{font-size:16px;max-width:550px;margin:0}
-    .library-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 16px}.library-head h3{font-size:20px;letter-spacing:-.4px;margin:0}.library-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.count{color:#cdb8f5;background:#b28af51a;border:1px solid #b28af52b;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-    .toolbar{display:flex;gap:12px;margin:0 0 20px}.searchbox{display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:#15101f;border:1px solid var(--stroke);border-radius:14px;padding:0 15px;transition:border-color .2s,box-shadow .2s}.searchbox:focus-within{border-color:#9769d7;box-shadow:0 0 0 3px #9769d71a}.searchbox svg{width:18px;height:18px;color:#9786aa;flex:none}.toolbar input{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:14px 0;color:white;font:inherit}.toolbar input::placeholder{color:#80758f}
-    #status{min-height:22px;color:var(--muted);font-size:13px;margin:0 2px 14px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}.video{background:linear-gradient(150deg,#1b1427,#13101b);border:1px solid #3b2d4d;border-radius:19px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.video:hover{transform:translateY(-3px);border-color:#8662b5;box-shadow:0 14px 34px #0003}.video video{display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#171020,#08060c);object-fit:contain}.video h3{font-size:14px;line-height:1.4;margin:0;padding:15px 17px 17px;overflow-wrap:anywhere}
-    .empty{padding:50px 20px;text-align:center;border:1px dashed #513d68;border-radius:19px;color:var(--muted);background:#17102066;grid-column:1/-1}.empty:before{content:"▶";display:grid;place-items:center;width:46px;height:46px;margin:0 auto 13px;border-radius:16px;background:#a978f51a;color:#c29cff;font-size:15px}.empty strong{display:block;color:#e6ddef;font-size:15px;margin-bottom:4px}
-    dialog{background:#171120;color:white;border:1px solid #694d8c;border-radius:22px;width:min(490px,calc(100% - 28px));padding:26px;box-shadow:0 24px 90px #0009}dialog::backdrop{background:#05020bd9;backdrop-filter:blur(5px)}dialog h2{margin:0 0 18px;font-size:23px;letter-spacing:-.5px}
-    form{display:grid;gap:14px}form input{padding:12px;border-radius:11px;border:1px solid #49375e;background:#100b18;color:white;font:inherit}form label{display:grid;gap:7px;font-weight:650;font-size:14px}.actions{display:flex;gap:10px;justify-content:flex-end}#uploadStatus{min-height:22px;color:var(--muted);font-size:14px}
-    @media(max-width:600px){header{height:70px;padding-inline:18px}.brand{font-size:20px;gap:9px}.brand-icon{width:34px;height:34px}.brand .section{font-size:17px}.upload-label{display:none}header button{padding:11px 13px}main{padding:30px 16px 50px}.intro{border-radius:21px;padding:26px 22px}.intro h2{letter-spacing:-1.6px}.library-head{align-items:center}}
-  
-    .header-actions{display:flex;align-items:center;gap:10px}.account-area{display:flex;align-items:center;gap:9px}.account-email{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cbbddd;font-size:12px}.auth-field{display:grid;gap:7px;color:#e8dfef;font-size:13px;font-weight:650}.auth-field input{width:100%;padding:12px;border-radius:11px;border:1px solid #49375e;background:#100b18;color:white;font:inherit}.auth-field input:focus{outline:0;border-color:#9b70da;box-shadow:0 0 0 3px #9769d71a}.auth-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.btn.btn-quiet{background:#241b31;border:1px solid #49375e;color:#e8ddf5;box-shadow:none}.btn.btn-small{padding:8px 11px;font-size:12px}.modal-status{min-height:20px;color:var(--muted);font-size:13px}@media(max-width:600px){header{padding-inline:14px}.header-actions{gap:6px}.account-email{display:none}.header-actions .btn{padding:10px 11px;font-size:12px}.brand{font-size:19px}}
-    .open-player{margin:0 16px 16px;padding:10px 13px;border-radius:11px;border:1px solid #b88ef344;background:#a577ed18;color:#eadfff;font:650 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.open-player:hover{background:#a577ed30;border-color:#b88ef3}\n</style>
-</head>
-<body>
-  <header><a class="brand" href="./" aria-label="Violet. Vídeos início"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 0 1 0 1.8l-9 5.2A1.05 1.05 0 0 1 8 16.2V5.8Z" fill="#211132"/></svg></span><span>Violet<span class="dot">.</span> <span class="section">Vídeos</span></span></a><div class="header-actions"><div class="account-area" id="accountArea"></div><button id="openUpload" type="button">＋ <span class="upload-label">Publicar vídeo</span></button></div></header>
-  <main>
-    <section class="intro"><span class="eyebrow">Seu espaço de vídeos</span><h2>Assista ao que <span>importa.</span></h2><p>Uma biblioteca simples para descobrir, assistir e compartilhar vídeos.</p></section>
-    <div class="library-head"><div><h3>Biblioteca</h3><p>Todos os vídeos publicados em um só lugar.</p></div><span class="count">VIOLET PLAYER</span></div>
-    <div class="toolbar"><label class="searchbox" aria-label="Pesquisar vídeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Pesquisar vídeos..." aria-label="Pesquisar vídeos"></label></div>
-    <p id="status" role="status" aria-live="polite">Carregando vídeos…</p>
-    <section id="videos" class="grid" aria-label="Vídeos"></section>
-  </main>
-  <dialog id="authDialog" aria-labelledby="authTitle">
-    <h2 id="authTitle">Conta Violet</h2><p class="muted">Entre com a mesma conta do Violet Drive.</p>
-    <form id="authForm" autocomplete="on">
-      <label class="auth-field">E-mail<input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
-      <label class="auth-field">Senha<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Pelo menos 8 caracteres"></label>
-      <div id="authStatus" class="modal-status" role="status" aria-live="polite"></div>
-      <div class="auth-actions"><button type="button" id="closeAuth" class="btn btn-quiet">Cancelar</button><button type="button" id="signUp" class="btn btn-quiet">Criar conta</button><button type="submit" class="btn">Entrar</button></div>
-    </form>
-  </dialog>
-  <dialog id="uploadDialog" aria-labelledby="uploadTitle">
-    <h2 id="uploadTitle">Publicar vídeo</h2>
-    <form id="uploadForm" autocomplete="off">
-      <label>Título<input name="title" maxlength="65" placeholder="Meu vídeo"></label>
-      <label>Arquivo de vídeo<input name="video" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v" required></label>
-      <p class="muted">O vídeo ficará público para todos. Limite: 20 MB por arquivo.</p>
-      <div id="uploadStatus" role="status" aria-live="polite"></div>
-      <div class="actions"><button type="button" id="closeUpload" style="background:#453653">Cancelar</button><button id="submitUpload" type="submit">Enviar</button></div>
-    </form>
-  </dialog>
-  <script type="module">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12071f"><link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>Violet — Vídeos</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--ink:#fff7ff;--muted:#c9b8de;--pink:#ff5fc8;--violet:#8b5cf6;--cyan:#57e6ff;--glass:rgba(255,255,255,.07);--stroke:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;background:#12071f;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;background:radial-gradient(40% 32% at 12% 10%,rgba(255,95,200,.55),transparent 70%),radial-gradient(38% 30% at 90% 18%,rgba(87,230,255,.35),transparent 70%),radial-gradient(45% 36% at 55% 110%,rgba(139,92,246,.6),transparent 70%);animation:aurora 15s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.5px);background-size:84px 84px;opacity:.14;animation:tw 5s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(3%,2%) scale(1.1) rotate(2deg)}}@keyframes tw{to{opacity:.24}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes marquee{to{transform:translateX(-50%)}}@keyframes floaty{50%{transform:translateY(-7px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;padding:28px 20px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--stroke);background:rgba(18,7,31,.55);backdrop-filter:blur(26px) saturate(1.6)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:800 24px "Manrope",sans-serif;letter-spacing:-1px}
+.brand-icon{width:48px;height:48px;flex:none;border-radius:17px;background:conic-gradient(from 210deg,#ff5fc8,#8b5cf6,#57e6ff,#ff5fc8);display:grid;place-items:center;box-shadow:0 14px 34px rgba(255,95,200,.45);animation:floaty 4s ease-in-out infinite}
+.brand-icon svg{width:22px;height:22px}.brand .dot{color:var(--pink)}.brand .section{display:block;font-size:15px;color:var(--muted);font-weight:700}
+.rail .tag{color:var(--muted);font-size:13px;margin:2px 2px 10px}
+.account-area{display:flex;flex-direction:column;gap:9px}.account-email{color:#e9dcff;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{border:1px solid rgba(255,255,255,.28);border-radius:17px;background:linear-gradient(120deg,var(--pink),var(--violet) 60%,#5b8cff);color:#fff;padding:14px 18px;font:700 14px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 14px 32px rgba(255,95,200,.38),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .18s cubic-bezier(.2,1.6,.3,1),filter .18s}
+button:hover{filter:brightness(1.13);transform:translateY(-2px) scale(1.02)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:wait}
+.btn.btn-quiet{background:var(--glass);border-color:var(--stroke);box-shadow:none;backdrop-filter:blur(12px)}.btn.btn-small{padding:9px 12px;font-size:12px}
+.rail-foot{margin-top:auto;color:#9d8ab5;font-size:11px;line-height:1.6}
+main{padding:clamp(26px,4.5vw,54px);min-width:0}
+.hero{animation:rise .7s cubic-bezier(.2,1.4,.3,1) both}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;border:1px solid rgba(87,230,255,.45);background:rgba(87,230,255,.1);color:#d9f7ff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.hero h2{font:800 clamp(52px,8.5vw,104px)/.98 "Manrope",sans-serif;letter-spacing:-4px;margin:20px 0 16px}
+.hero h2 span{display:block;background:linear-gradient(92deg,#ffd1f0,var(--pink) 35%,var(--violet) 65%,var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;max-width:560px;margin:0}
+.marquee{margin:34px -8px 8px;overflow:hidden;white-space:nowrap;border-block:1px solid var(--stroke);padding:10px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:inline-block;font:800 15px "Manrope",sans-serif;letter-spacing:.14em;color:#e9dcff;animation:marquee 22s linear infinite}
+.library-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:26px 0 16px;animation:rise .7s .12s both}
+.library-head h3{font:800 30px "Manrope",sans-serif;letter-spacing:-1px;margin:0}.library-head p{color:var(--muted);margin:3px 0 0;font-size:13px}
+.count{padding:8px 14px;border-radius:99px;background:rgba(255,95,200,.16);border:1px solid rgba(255,95,200,.45);color:#ffd1f0;font-size:12px;font-weight:800;white-space:nowrap}
+.toolbar{margin:0 0 20px}
+.searchbox{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--stroke);border-radius:22px;padding:0 20px;backdrop-filter:blur(20px);transition:.2s}
+.searchbox:focus-within{border-color:var(--pink);box-shadow:0 0 0 5px rgba(255,95,200,.16)}
+.searchbox svg{width:20px;height:20px;color:#e9dcff;flex:none}
+.toolbar input{width:100%;background:transparent;border:0;outline:0;padding:18px 0;color:#fff;font:inherit;font-size:16px}.toolbar input::placeholder{color:#a68fc2}
+#status{min-height:22px;color:var(--muted);font-size:13px;margin:0 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.video{background:var(--glass);border:1px solid var(--stroke);border-radius:30px;overflow:hidden;backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 26px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .25s cubic-bezier(.2,1.5,.3,1),border-color .25s;animation:rise .6s both}
+.video:first-child{grid-column:1/-1}
+.video:hover{transform:translateY(-6px) scale(1.012);border-color:rgba(255,95,200,.65)}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#08040f;object-fit:contain}
+.video:first-child video{aspect-ratio:21/9}
+.video h3{font-size:15px;margin:0;padding:18px 20px 12px;overflow-wrap:anywhere}
+.open-player{margin:0 18px 18px;padding:12px 16px;border-radius:15px;border:1px solid rgba(87,230,255,.45);background:rgba(87,230,255,.12);color:#d9f7ff;font:700 13px "DM Sans",sans-serif;box-shadow:none}
+.empty{grid-column:1/-1;padding:64px 20px;text-align:center;border:1.5px dashed rgba(255,95,200,.5);border-radius:30px;color:var(--muted);background:var(--glass);backdrop-filter:blur(16px)}
+.empty::before{content:"▶";display:grid;place-items:center;width:60px;height:60px;margin:0 auto 15px;border-radius:21px;background:conic-gradient(from 210deg,#ff5fc8,#8b5cf6,#57e6ff,#ff5fc8);color:#fff;font-size:19px;animation:floaty 3.5s ease-in-out infinite}
+.empty strong{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+dialog{background:rgba(30,14,48,.85);backdrop-filter:blur(30px) saturate(1.6);color:#fff;border:1px solid var(--stroke);border-radius:30px;width:min(490px,calc(100% - 28px));padding:30px;box-shadow:0 34px 110px rgba(0,0,0,.65)}
+dialog::backdrop{background:rgba(8,2,16,.75);backdrop-filter:blur(7px)}
+dialog h2{margin:0 0 18px;font:800 25px "Manrope",sans-serif}.muted{color:var(--muted)}
+form{display:grid;gap:14px}form label,.auth-field{display:grid;gap:7px;font-weight:650;font-size:14px}
+form input{padding:14px;border-radius:15px;border:1px solid var(--stroke);background:rgba(255,255,255,.07);color:#fff;font:inherit;outline:none}
+form input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,95,200,.16)}
+.actions,.auth-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#uploadStatus,.modal-status{min-height:20px;color:var(--muted);font-size:13px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--stroke)}.rail .tag,.rail-foot{display:none}.account-area{flex-direction:row;align-items:center}.grid{grid-template-columns:1fr}.video:first-child video{aspect-ratio:16/9}.hero h2{letter-spacing:-2.5px}}
+</style></head><body>
+<div class="layout">
+<aside class="rail">
+<a class="brand" href="./" aria-label="Violet Vídeos início"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 0 1 0 1.8l-9 5.2A1.05 1.05 0 0 1 8 16.2V5.8Z" fill="#fff"/></svg></span><span>Violet<span class="dot">.</span><span class="section">Vídeos</span></span></a>
+<p class="tag">Sua biblioteca de vídeos, do seu jeito.</p>
+<div class="account-area" id="accountArea"></div>
+<button id="openUpload" type="button">＋ <span class="upload-label">Publicar vídeo</span></button>
+<div class="rail-foot">Violet Player integrado.<br>Assista, busque e compartilhe.</div>
+</aside>
+<main>
+<section class="hero"><span class="eyebrow">Seu espaço de vídeos</span>
+<h2>Assista ao que <span>importa.</span></h2>
+<p>Uma biblioteca simples para descobrir, assistir e compartilhar vídeos.</p></section>
+<div class="marquee" aria-hidden="true"><div>VIOLET VÍDEOS ✦ ASSISTA ✦ PUBLIQUE ✦ COMPARTILHE ✦ VIOLET VÍDEOS ✦ ASSISTA ✦ PUBLIQUE ✦ COMPARTILHE ✦&nbsp;</div></div>
+<div class="library-head"><div><h3>Biblioteca</h3><p>Todos os vídeos publicados em um só lugar.</p></div><span class="count">VIOLET PLAYER</span></div>
+<div class="toolbar"><label class="searchbox" aria-label="Pesquisar vídeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Pesquisar vídeos..." aria-label="Pesquisar vídeos"></label></div>
+<p id="status" role="status" aria-live="polite">Carregando vídeos…</p>
+<section id="videos" class="grid" aria-label="Vídeos"></section>
+</main></div>
+<dialog id="authDialog" aria-labelledby="authTitle">
+<h2 id="authTitle">Conta Violet</h2><p class="muted">Entre com a mesma conta do Violet Drive.</p>
+<form id="authForm" autocomplete="on">
+<label class="auth-field">E-mail<input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+<label class="auth-field">Senha<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Pelo menos 8 caracteres"></label>
+<div id="authStatus" class="modal-status" role="status" aria-live="polite"></div>
+<div class="auth-actions"><button type="button" id="closeAuth" class="btn btn-quiet">Cancelar</button><button type="button" id="signUp" class="btn btn-quiet">Criar conta</button><button type="submit" class="btn">Entrar</button></div>
+</form></dialog>
+<dialog id="uploadDialog" aria-labelledby="uploadTitle">
+<h2 id="uploadTitle">Publicar vídeo</h2>
+<form id="uploadForm" autocomplete="off">
+<label>Título<input name="title" maxlength="65" placeholder="Meu vídeo"></label>
+<label>Arquivo de vídeo<input name="video" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v" required></label>
+<p class="muted">O vídeo ficará público para todos. Limite: 20 MB por arquivo.</p>
+<div id="uploadStatus" role="status" aria-live="polite"></div>
+<div class="actions"><button type="button" id="closeUpload" class="btn btn-quiet">Cancelar</button><button id="submitUpload" type="submit">Enviar</button></div>
+</form></dialog>
+<script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
     import { VioletPlayer } from "./violet-player.js?v=0e238b4";
 

@@ -1,7 +1,7 @@
 // Cloudflare Worker para a biblioteca Violet.
 // Publicar exige uma sessão válida do Violet Drive.
 // Secret necessário: GH_TOKEN. O envio é público.
-const SITE_ORIGIN = "https://mody-player-studios.github.io";
+const SITE_ORIGIN = "https://dimenshift.github.io";
 const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".ogg", ".mov", ".m4v"]);
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 const SUPABASE_URL = "https://zbfubfxlmjjbdfgxlskn.supabase.co";
